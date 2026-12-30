@@ -519,3 +519,9 @@ if sys.version_info < (3, 14):
         assert serialize_type(Optional[dict]) == "typing.Optional[dict]"
         assert serialize_type(Optional[float]) == "typing.Optional[float]"
         assert serialize_type(Optional[bool]) == "typing.Optional[bool]"
+
+
+@pytest.mark.parametrize("type_str", ["list[]", "dict[]", "typing.Optional[]"])
+def test_deserialize_type_empty_generic_args(type_str):
+    with pytest.raises(DeserializationError, match="generic argument list is empty"):
+        deserialize_type(type_str)

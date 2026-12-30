@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    Fixed ``deserialize_type`` raising a bare ``IndexError`` for a type string with an empty generic
+    argument list, such as ``list[]``. It now raises ``DeserializationError``, matching its other
+    failure paths.
