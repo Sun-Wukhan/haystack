@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Fixed `_strict_types_are_compatible` in `haystack/core/type_utils.py` accepting a sender type with fewer
+    generic arguments than the receiver type (for example `tuple[int]` for `tuple[int, str]` or `dict[str]` for
+    `dict[str, int]`). Parameterized senders must now declare exactly as many type arguments as the receiver;
+    bare types keep their previous behaviour.
