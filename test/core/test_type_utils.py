@@ -589,6 +589,9 @@ def test_list_and_iterable_are_not_compatible_strict(sender_type, receiver_type)
 incompatible_type_cases = [
     pytest.param(Tuple[int, str], Tuple[Any], id="tuple-of-primitive-to-tuple-of-any-different-lengths"),
     pytest.param(tuple[int, str], tuple[Any], id="tuple-of-primitive-to-tuple-of-any-different-lengths"),
+    pytest.param(tuple[int], tuple[int, str], id="shorter-tuple-sender"),
+    pytest.param(tuple[int], tuple[int, int], id="shorter-tuple-sender-same-prefix"),
+    pytest.param(dict[str], dict[str, int], id="shorter-dict-sender"),
     pytest.param(int, str, id="different-primitives"),
     pytest.param(Class1, Class2, id="different-classes"),
     pytest.param((List[int]), (List[str]), id="different-lists-of-primitives"),
