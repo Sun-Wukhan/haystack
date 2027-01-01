@@ -217,12 +217,21 @@ def _strict_types_are_compatible(sender: Any, receiver: Any) -> bool:  # noqa: P
         return _check_callable_compatibility(sender_args, receiver_args)
 
     # Handle bare types
+    sender_bare = not sender_args and bool(sender_origin)
+    receiver_bare = not receiver_args and bool(receiver_origin)
     if not sender_args and sender_origin:
         sender_args = (Any,)
     if not receiver_args and receiver_origin:
         receiver_args = (Any,) * (len(sender_args) if sender_args else 1)
 
-    return not (len(sender_args) > len(receiver_args)) and all(
+    # A bare type stands for any number of Any arguments, so the arity check only applies
+    # when both sides declare their arguments: a parameterized sender must then declare
+    # exactly as many arguments as the receiver.
+    if sender_bare or receiver_bare:
+        lengths_match = not (len(sender_args) > len(receiver_args))
+    else:
+        lengths_match = len(sender_args) == len(receiver_args)
+    return lengths_match and all(
         _strict_types_are_compatible(*args) for args in zip(sender_args, receiver_args, strict=False)
     )
 
